@@ -53,7 +53,7 @@ export function TopBar({ inPage }: TopBarProps) {
         onClick={handleNewPrompt}
         disabled={!canAddPrompt}
         title={canAddPrompt ? "New prompt" : "Select a folder to add a prompt"}
-        className="flex items-center justify-center w-9 h-9 shrink-0 rounded-sm bg-surface-container-highest text-on-surface-variant enabled:hover:text-on-surface enabled:hover:bg-surface-container-high transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        className="flex items-center justify-center w-9 h-9 shrink-0 rounded-sm bg-secondary text-on-secondary enabled:hover:bg-secondary-dim transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
       >
         <Icon name="add" className="text-[20px]" />
       </button>

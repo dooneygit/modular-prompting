@@ -227,7 +227,7 @@ export function EditorBox({ width }: { width: number }) {
 
           {dropCaret && (
             <div
-              className="absolute pointer-events-none w-0.5 bg-primary rounded-full"
+              className="absolute pointer-events-none w-0.5 bg-secondary rounded-full"
               style={{
                 left: dropCaret.containerX,
                 top: dropCaret.containerY - 9,

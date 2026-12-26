@@ -120,7 +120,7 @@ function FolderItem({
         }}
         className={`group flex items-center gap-3 py-2 cursor-pointer rounded-md transition-colors duration-200 active:scale-[0.98] ${
           isActive
-            ? "bg-surface-container-high text-on-surface"
+            ? "bg-secondary text-on-secondary"
             : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
         } ${isDragOver ? "ring-1 ring-primary/50 bg-surface-container-high" : ""}`}
         style={{ paddingLeft: `${depth * 16 + 12}px`, paddingRight: "12px" }}
@@ -168,7 +168,11 @@ function FolderItem({
                 e.stopPropagation();
                 setRenamingFolderId(folder.id);
               }}
-              className="p-0.5 text-on-surface-variant hover:text-on-surface transition-colors"
+              className={`p-0.5 transition-colors ${
+                isActive
+                  ? "text-on-secondary-fixed-variant hover:text-on-secondary"
+                  : "text-on-surface-variant hover:text-on-surface"
+              }`}
               title="Rename"
             >
               <Icon name="edit" className="text-[14px]" />
@@ -178,7 +182,11 @@ function FolderItem({
                 e.stopPropagation();
                 setDeletingFolder(folder);
               }}
-              className="p-0.5 text-on-surface-variant hover:text-error transition-colors"
+              className={`p-0.5 transition-colors ${
+                isActive
+                  ? "text-on-secondary-fixed-variant hover:text-error"
+                  : "text-on-surface-variant hover:text-error"
+              }`}
               title="Delete"
             >
               <Icon name="delete" className="text-[14px]" />

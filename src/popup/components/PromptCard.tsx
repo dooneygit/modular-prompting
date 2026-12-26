@@ -28,7 +28,7 @@ export function PromptCard({ prompt }: { prompt: Prompt }) {
     pill.textContent = prompt.title;
     pill.style.cssText =
       "position:fixed;top:-200px;left:-200px;" +
-      "background:#c6c6c7;color:#3f4041;" +
+      "background:#7d4a1f;color:#e7e5e4;" +
       "padding:2px 10px;border-radius:9999px;" +
       "font-size:11px;font-weight:600;font-family:Inter,system-ui,sans-serif;" +
       "white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis;" +
@@ -54,7 +54,7 @@ export function PromptCard({ prompt }: { prompt: Prompt }) {
       draggable
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
-      className={`p-3 bg-surface-container rounded-lg border border-transparent hover:border-outline-variant/30 hover:bg-surface-container-high transition-all group cursor-grab active:cursor-grabbing ${
+      className={`p-3 bg-secondary rounded-lg border border-transparent hover:bg-secondary-dim transition-all group cursor-grab active:cursor-grabbing ${
         isDragging ? "opacity-50" : ""
       }`}
     >
@@ -62,13 +62,13 @@ export function PromptCard({ prompt }: { prompt: Prompt }) {
         <button
           type="button"
           onClick={() => setEditingPromptId(prompt.id)}
-          className="flex-1 min-w-0 text-left rounded-md p-0 bg-transparent border-none cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-outline focus-visible:outline-offset-2"
+          className="flex-1 min-w-0 text-left rounded-md p-0 bg-transparent border-none cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-on-secondary focus-visible:outline-offset-2"
           aria-label={`Edit prompt: ${prompt.title}`}
         >
-          <h3 className="text-sm font-semibold text-on-surface truncate mb-2">
+          <h3 className="text-sm font-semibold text-on-secondary truncate mb-2">
             {prompt.title}
           </h3>
-          <p className="text-xs text-on-surface-variant line-clamp-3 min-h-[3lh] leading-relaxed">
+          <p className="text-xs text-on-secondary-fixed-variant line-clamp-3 min-h-[3lh] leading-relaxed">
             {prompt.content}
           </p>
         </button>
@@ -85,8 +85,8 @@ export function PromptCard({ prompt }: { prompt: Prompt }) {
             }}
             className={
               favorited
-                ? "p-1 text-primary hover:text-primary-fixed-dim transition-colors"
-                : "p-1 text-on-surface-variant hover:text-primary transition-colors"
+                ? "p-1 text-on-secondary hover:text-on-secondary-fixed-variant transition-colors"
+                : "p-1 text-on-secondary-fixed-variant hover:text-on-secondary transition-colors"
             }
           >
             <Icon name="star" filled={favorited} className="text-[16px]" />
@@ -95,7 +95,7 @@ export function PromptCard({ prompt }: { prompt: Prompt }) {
             type="button"
             aria-label="Copy prompt to clipboard"
             onClick={handleCopy}
-            className="p-1 text-on-surface-variant hover:text-primary transition-colors"
+            className="p-1 text-on-secondary-fixed-variant hover:text-on-secondary transition-colors"
           >
             <Icon name="content_copy" className="text-[16px]" />
           </button>
@@ -106,7 +106,7 @@ export function PromptCard({ prompt }: { prompt: Prompt }) {
               e.stopPropagation();
               setShowDeleteModal(true);
             }}
-            className="p-1 text-on-surface-variant hover:text-error transition-colors"
+            className="p-1 text-on-secondary-fixed-variant hover:text-error transition-colors"
           >
             <Icon name="delete" className="text-[16px]" />
           </button>

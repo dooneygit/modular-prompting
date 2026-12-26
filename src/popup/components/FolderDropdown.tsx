@@ -77,7 +77,7 @@ function FolderMenu() {
             onClick={() => selectView(item.id)}
             className={`flex items-center gap-3 px-3 py-2 cursor-pointer rounded-md transition-colors duration-200 active:scale-[0.98] ${
               activeTab?.viewId === item.id
-                ? "bg-surface-container-high text-on-surface"
+                ? "bg-secondary text-on-secondary"
                 : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
             }`}
           >
@@ -152,10 +152,8 @@ export function FolderDropdown() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         title="Switch folder"
-        className={`flex items-center gap-2 w-full px-3 py-2 rounded-sm text-sm transition-colors ${
-          open
-            ? "bg-surface-container-high text-on-surface"
-            : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
+        className={`flex items-center gap-2 w-full px-3 py-2 rounded-sm text-sm text-on-secondary transition-colors ${
+          open ? "bg-secondary-dim" : "bg-secondary hover:bg-secondary-dim"
         }`}
       >
         <Icon name={navItem?.icon ?? "folder"} className="text-[18px]" />
